@@ -9,10 +9,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     name: generate
+    # The action commits and pushes the generated SVGs with GITHUB_TOKEN.
+    permissions:
+      contents: write
 
     steps:
-      - uses: actions/checkout@v2
-      - uses: vn7n24fzkq/github-profile-summary-cards@release
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Same commit as the release branch head at the time of pinning.
+      - uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
